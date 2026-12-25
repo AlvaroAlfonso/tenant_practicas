@@ -12,7 +12,7 @@ export class PgActivityRepository implements ActivityRepository {
   // =======================================================================
   // PERSISTIR UNA NUEVA ACTIVIDAD (INSERT MULTI-TENANT)
   // =======================================================================
-  async create(activity: Activity): Promise<Activity> {
+  async create(activity: Activity, tenantId: string): Promise<Activity> {
     // Usamos una inserción basada en un SELECT para heredar automáticamente el tenant_id real del negocio
     const query = `
       INSERT INTO actividad (id, tenant_id, negocio_id, tipo, descripcion, fecha_programada, estado)
@@ -25,7 +25,7 @@ export class PgActivityRepository implements ActivityRepository {
         $5::timestamp, 
         $6
       FROM negocio n
-      WHERE n.id = $2::uuid
+      WHERE n.id = $2::uuid AND n.tenant_id = $7::uuid
       RETURNING id, tenant_id AS "tenantId", negocio_id AS "negocioId", tipo, descripcion, fecha_programada AS "fechaProgramada", estado;
     `;
     
@@ -35,7 +35,8 @@ export class PgActivityRepository implements ActivityRepository {
       activity.tipo,
       activity.descripcion,
       activity.fechaProgramada || new Date(), // Evita nulos en la fecha si viene vacía
-      'realizada'                             // Estado de interacción para la bitácora
+      'realizada',                             // Estado de interacción para la bitácora
+      tenantId
     ];
 
     const result = await pool.query(query, values);

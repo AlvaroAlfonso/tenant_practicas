@@ -1,5 +1,5 @@
 /* frontend/src/styles.css */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import "@fontsource-variable/inter";
 
 /* 1. Iconos globales del sistema */
 @import "primeicons/primeicons.css";
@@ -10,7 +10,7 @@
 /* 3. Estilos base del cuerpo de la aplicación corporativa */
 body {
   margin: 0;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background-color: #f8fafc; /* Slate 50 */
   color: #0f172a; /* Slate 900 */
   -webkit-font-smoothing: antialiased;

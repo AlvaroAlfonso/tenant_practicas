@@ -3,7 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
-import { AuthService } from '../../services/auth.service'; // Importamos el servicio real
+import { AuthService, DemoCompany } from '../../services/auth.service'; // Importamos el servicio real
 import { InputTextModule } from 'primeng/inputtext';
 import { PasswordModule } from 'primeng/password';
 import { ButtonModule } from 'primeng/button';
@@ -21,6 +21,7 @@ export class LoginComponent implements OnInit {
   isForgotPassword = false;
   recoveryForm!: FormGroup;
   recoverySuccessMessage = '';
+  demoCompanies: DemoCompany[] = [];
 
   constructor(
     private fb: FormBuilder, 
@@ -37,6 +38,27 @@ export class LoginComponent implements OnInit {
     this.recoveryForm = this.fb.group({
       recoveryEmail: ['', [Validators.required, Validators.email]]
     });
+
+    this.authService.getDemoCompanies().subscribe({
+      next: ({ empresas }) => (this.demoCompanies = empresas),
+      error: () => (this.demoCompanies = [])
+    });
+  }
+
+  enterDemo(empresa: string): void {
+    this.isLoading = true;
+    this.errorMessage = '';
+    this.authService.loginDemo(empresa).subscribe({
+      next: (res) => {
+        this.isLoading = false;
+        this.authService.saveSession(res.token, res.user);
+        this.router.navigate(['/dashboard']);
+      },
+      error: (err) => {
+        this.isLoading = false;
+        this.errorMessage = err.error?.message || 'No se pudo abrir la demostración. Inténtalo de nuevo.';
+      }
+    });
   }
 
   onSubmit(): void {
@@ -51,7 +73,6 @@ export class LoginComponent implements OnInit {
           // Guardamos las credenciales y el token JWT emitido
           this.authService.saveSession(res.token, res.user);
           
-          console.log('🔓 [Auth]: Login exitoso contra PostgreSQL. Redirigiendo...');
           this.router.navigate(['/dashboard']);
         },
         error: (err) => {

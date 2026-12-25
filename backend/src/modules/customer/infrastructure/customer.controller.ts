@@ -35,16 +35,11 @@ export class CustomerController {
   // =======================================================================
   async crear(request: FastifyRequest, reply: FastifyReply) {
   try {
-    // 🕵️‍♂️ LOG 2: Verificamos qué llegó exactamente al backend en la petición HTTP
-    console.log('📥 [BACKEND CONTROLLER] Datos recibidos en request.body:', request.body);
-    console.log('📥 [BACKEND CONTROLLER] Usuario decodificado en request.user:', request.user);
 
     await request.jwtVerify();
     const user = request.user as AuthenticatedUser;
     const body = request.body as { nombre: string; empresa: string; correo?: string; telefono?: string };
 
-    // 🕵️‍♂️ LOG 3: Verificamos los datos mapeados justo antes de ir al Caso de Uso
-    console.log('⚙️ [BACKEND CONTROLLER] Pasando al Caso de Uso -> tenantId:', user.tenantId, 'nombre:', body.nombre, 'empresa:', body.empresa);
 
     const nuevoCliente = await this.createCustomerUseCase.execute({
       tenantId: user.tenantId,
@@ -56,8 +51,6 @@ export class CustomerController {
 
     return reply.status(201).send(nuevoCliente);
   } catch (error: any) {
-    // 🕵️‍♂️ LOG 4: Captura detallada si el error ocurriera DENTRO del controlador o del Caso de Uso
-    console.error('❌ [BACKEND CONTROLLER ERROR] Se detectó un fallo en el proceso:', error.message);
     return reply.status(400).send({ error: 'Bad Request', message: error.message });
   }
 }

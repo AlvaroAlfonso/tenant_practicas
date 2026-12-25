@@ -7,6 +7,7 @@ interface CreateActivityInput {
   tipo: string;
   descripcion: string;
   negocioId: string;
+  tenantId: string;
 }
 
 /**
@@ -31,6 +32,6 @@ export class CreateActivityUseCase {
       input.negocioId
     );
 
-    return await this.activityRepository.create(nuevaActividad);
+    return await this.activityRepository.create(nuevaActividad, input.tenantId);
   }
 }

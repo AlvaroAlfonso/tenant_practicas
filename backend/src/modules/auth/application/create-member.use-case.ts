@@ -1,6 +1,6 @@
 // src/modules/auth/application/create-member.use-case.ts
 import { randomUUID } from 'crypto';
-import bcrypt from 'bcrypt';
+import bcrypt from 'bcryptjs';
 import { UserRepository } from '../domain/user-repository.interface.js';
 import { User } from '../domain/user.entity.js';
 

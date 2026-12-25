@@ -1,6 +1,6 @@
 // backend/src/modules/auth/application/register-tenant.use-case.ts
 import crypto from 'crypto';
-import bcrypt from 'bcrypt';
+import bcrypt from 'bcryptjs';
 import { pool } from '../../../shared/infrastructure/database.js';
 
 

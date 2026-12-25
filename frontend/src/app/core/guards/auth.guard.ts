@@ -9,7 +9,5 @@ export const authGuard: CanActivateFn = (route, state) => {
     return true; // Acceso autorizado
   }
 
-  // Intento de hackeo o acceso no autenticado: Redirección forzada
-  router.navigate(['/auth/login']);
-  return false;
+  return router.createUrlTree(['/login']);
 };

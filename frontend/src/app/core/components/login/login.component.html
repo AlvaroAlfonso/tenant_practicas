@@ -2,7 +2,24 @@
   
   <div class="w-full max-w-md bg-white rounded-2xl p-8 shadow-xl" style="background: white; border-radius: 1rem; padding: 2.5rem; max-width: 440px; width: 100%; box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1); box-sizing: border-box;">
     
-    <div *ngIf="!isForgotPassword">
+    <div *ngIf="demoCompanies.length">
+      <h1 style="font-size: 1.85rem; font-weight: 800; color: #0f172a; margin: 0 0 0.75rem 0;">CRM multi-tenant</h1>
+      <p style="color: #475569; line-height: 1.6; margin: 0 0 1.5rem 0;">
+        Dos empresas usan el mismo sistema y cada una ve solo sus clientes. Entra a una, vuelve y entra a la otra.
+      </p>
+      <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+        <button *ngFor="let company of demoCompanies" type="button" (click)="enterDemo(company.clave)" [disabled]="isLoading"
+          style="width: 100%; padding: 0.85rem 1rem; border: 0; border-radius: 0.5rem; background: #0f766e; color: white; font-size: 1rem; font-weight: 600; cursor: pointer;">
+          Entrar a {{ company.nombre }}
+        </button>
+      </div>
+      <p *ngIf="errorMessage" role="alert" style="color: #b91c1c; margin: 1rem 0 0 0;">{{ errorMessage }}</p>
+      <p style="font-size: 0.875rem; color: #64748b; line-height: 1.6; margin: 1.5rem 0 0 0;">
+        Los datos son ficticios. No escribas información real: lo que agregues lo ven otros visitantes y se borra más tarde.
+      </p>
+    </div>
+
+    <div *ngIf="!demoCompanies.length && !isForgotPassword">
       <div class="text-center mb-8" style="text-align: center; margin-bottom: 2rem;">
         <h2 style="font-size: 1.85rem; font-weight: 800; color: #0f172a; margin: 0 0 0.5rem 0;">
           Active Process <span style="color: #0d9488;">SAS</span>

@@ -2,12 +2,10 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
-import { ChartModule } from 'primeng/chart';
 import { Dialog } from 'primeng/dialog';
-import { Button } from 'primeng/button';
-import { InputText } from 'primeng/inputtext';
 import { HttpHeaders } from '@angular/common/http';
 
+import { AuthService } from '../../../../core/services/auth.service';
 import { CustomerService } from '../../services/customer.service.js';
 
 export interface Customer {
@@ -23,20 +21,19 @@ export interface Customer {
   standalone: true,
   imports: [
     CommonModule, 
-    ChartModule, 
     ReactiveFormsModule,
-    Dialog,
-    Button,
-    InputText
+    Dialog
   ],
   templateUrl: './dashboard-home.html',
   styleUrls: ['./dashboard-home.css']
 })
 export class DashboardHomeComponent implements OnInit {
   private customerService = inject(CustomerService);
+  private authService = inject(AuthService);
   private fb = inject(FormBuilder);
 
   public customers: Customer[] = [];
+  public companyName: string = '';
   public isLoading: boolean = true;
   public errorMessage: string = '';
   public displayModal: boolean = false;
@@ -46,6 +43,13 @@ export class DashboardHomeComponent implements OnInit {
   ngOnInit(): void {
     this.cargarClientes();
     this.inicializarFormulario();
+    this.authService.getMyCompany().subscribe({
+      next: ({ tenant }) => (this.companyName = tenant.nombre)
+    });
+  }
+
+  cerrarSesion(): void {
+    this.authService.logout();
   }
 
   inicializarFormulario(): void {
@@ -72,8 +76,6 @@ cargarClientes(): void {
     // 💡 Enviamos las opciones con el token al servicio externo
     this.customerService.getCustomers(options).subscribe({
       next: (clientesMapeados: any[]) => {
-        // 🕵️‍♂️ LOG DE AUDITORÍA
-        console.log('📥 [ANGULAR DASHBOARD] Clientes recibidos del servicio:', clientesMapeados);
         
         // Como el servicio ya usó .pipe(map()), 'clientesMapeados' es el arreglo directo de objetos
         this.customers = clientesMapeados || [];
@@ -115,7 +117,6 @@ cargarClientes(): void {
     // 💡 Inyectamos el payload junto a las opciones de autenticación
     this.customerService.createCustomer(payload, options).subscribe({
       next: (res) => {
-        console.log('✅ [CRM]: Empresa cliente registrada con éxito:', res);
         this.cargarClientes();
         this.cerrarModal();
         this.isSaving = false;

@@ -1,35 +1,26 @@
 // src/shared/infrastructure/database.ts
 import pg from 'pg';
-import dotenv from 'dotenv';
-import path from 'path';
-import { fileURLToPath } from 'url';
-
-// Validar la ruta absoluta del archivo .env para evitar fallos de ubicación en Windows
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-// Escalamos hacia la raíz del backend (saliendo de shared, infrastructure y src)
-dotenv.config({ path: path.resolve(__dirname, '../../../../.env') });
 
 const { Pool } = pg;
 
 /**
  * Configuración centralizada del Pool de conexiones a PostgreSQL.
  */
-export const pool = new Pool({
-  user: process.env.DB_USER || 'alvaro_andres_dev',
-  password: process.env.DB_PASSWORD || 'RETIRADO',
-  host: process.env.DB_HOST || 'localhost',
-  port: Number(process.env.DB_PORT) || 5432,
-  database: process.env.DB_NAME || 'bd_multitenant',
-  max: 20,                                      
-  idleTimeoutMillis: 30000,                    
-  connectionTimeoutMillis: 2000,               
-});
+const connectionString = process.env.DATABASE_URL;
 
-// Monitor de eventos del Pool para diagnóstico del Backend
-pool.on('connect', () => {
-  console.log('🔌 [Database]: Nueva conexión establecida con éxito en el Pool.');
+export const pool = new Pool({
+  ...(connectionString
+    ? { connectionString }
+    : {
+        user: process.env.DB_USER,
+        password: process.env.DB_PASSWORD,
+        host: process.env.DB_HOST || 'localhost',
+        port: Number(process.env.DB_PORT) || 5432,
+        database: process.env.DB_NAME || 'bd_multitenant',
+      }),
+  max: Number(process.env.DB_POOL_MAX) || 5,
+  idleTimeoutMillis: 30000,
+  connectionTimeoutMillis: 10000,
 });
 
 pool.on('error', (err) => {

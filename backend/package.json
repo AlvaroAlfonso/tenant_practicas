@@ -6,8 +6,11 @@
   "main": "index.js",
   "scripts": {
     "dev": "tsx --no-cache src/server.ts",
-    "build": "tsc",
-    "start": "node dist/server.js"
+    "build": "tsc -p ../tsconfig.json",
+    "start": "node dist/server.js",
+    "db:setup": "tsx src/setup-db.ts",
+    "typecheck": "tsc -p ../tsconfig.json --noEmit",
+    "bundle": "esbuild src/app.ts --bundle --platform=node --target=node22 --format=cjs --outfile=bundle/app.cjs"
   },
   "dependencies": {
     "@fastify/cors": "^9.0.1",
@@ -15,16 +18,14 @@
     "@fastify/jwt": "^8.0.1",
     "bcryptjs": "^3.0.3",
     "dotenv": "^16.4.5",
-    "fastify": "^4.26.2"
+    "fastify": "^4.26.2",
+    "pg": "^8.22.0"
   },
   "devDependencies": {
     "@types/bcryptjs": "^2.4.6",
     "@types/pg": "^8.20.0",
-    "install": "^0.13.0",
-    "npm": "^11.17.0",
-    "pg": "^8.22.0",
+    "esbuild": "^0.28.2",
     "tsx": "^4.7.1",
-    "typescript": "^5.4.3",
-    "y": "^0.3.2"
+    "typescript": "^5.4.3"
   }
 }

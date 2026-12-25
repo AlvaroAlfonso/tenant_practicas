@@ -13,7 +13,7 @@ export interface CreateCustomerInput {
 })
 export class CustomerService {
   private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:3000/api/customers';
+  private apiUrl = '/api/customers';
 
   /**
    * Obtiene la lista de clientes B2B pertenecientes al Tenant logueado
@@ -36,7 +36,6 @@ export class CustomerService {
       telefono: ''
     };
 
-    console.log('🚀 [FRONTEND SERVICE] Payload enviado:', payloadParaBackend);
     
     return this.http.post<any>(this.apiUrl, payloadParaBackend, options);
   }

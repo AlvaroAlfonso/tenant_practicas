@@ -1,5 +1,6 @@
 // frontend/src/app/app.routes.ts
 import { Routes } from '@angular/router';
+import { authGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
   {
@@ -12,6 +13,7 @@ export const routes: Routes = [
   },
   {
     path: 'dashboard',
+    canActivate: [authGuard],
     loadComponent: () => import('./modules/dashboard/pages/dashboard-home/dashboard-home').then(m => m.DashboardHomeComponent)
   },
   {

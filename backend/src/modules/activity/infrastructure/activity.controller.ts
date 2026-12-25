@@ -20,9 +20,10 @@ export class ActivityController {
     try {
       await request.jwtVerify(); // Validamos el pase VIP del usuario
       
+      const user = request.user as { tenantId: string };
       const body = request.body as { tipo: string; descripcion: string; negocioId: string };
 
-      const nuevaActividad = await this.createActivityUseCase.execute(body);
+      const nuevaActividad = await this.createActivityUseCase.execute({ ...body, tenantId: user.tenantId });
 
       return reply.status(201).send({
         message: 'Interacción registrada con éxito en la bitácora',

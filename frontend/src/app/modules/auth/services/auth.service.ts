@@ -9,7 +9,7 @@ import { Observable, tap } from 'rxjs';
 })
 export class AuthService {
   private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:3000/api/auth';
+  private apiUrl = '/api/auth';
 
   // Flujo 1: Login existente acoplado al backend
   login(credentials: { email: string; password_hash: string }): Observable<any> {
@@ -30,9 +30,9 @@ export class AuthService {
     emailPrincipal: string; 
     username: string; 
     nombreAdmin: string; 
-    passwordPlana: string; 
+    password: string; 
   }): Observable<any> {
-  return this.http.post('http://localhost:3000/api/auth/register-tenant', data);
+  return this.http.post(`${this.apiUrl}/register-tenant`, data);
 }
 
   logout(): void {

@@ -4,12 +4,16 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Router } from '@angular/router';
 
+export interface DemoCompany {
+  clave: string;
+  nombre: string;
+}
+
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
-  // Ajusta el puerto según el entorno donde corra tu Fastify (ej: http://localhost:3000)
-  private apiUrl = 'http://localhost:3000/api/auth';
+  private apiUrl = '/api/auth';
 
   constructor(
     private http: HttpClient,
@@ -21,6 +25,24 @@ export class AuthService {
    */
   login(credentials: { email: string; password: string }): Observable<any> {
     return this.http.post(`${this.apiUrl}/login`, credentials);
+  }
+
+  /**
+   * Empresas ficticias de la demostración. Fuera de ella, esta ruta no existe.
+   */
+  getDemoCompanies(): Observable<{ empresas: DemoCompany[] }> {
+    return this.http.get<{ empresas: DemoCompany[] }>('/api/demo');
+  }
+
+  loginDemo(empresa: string): Observable<any> {
+    return this.http.post('/api/demo/login', { empresa });
+  }
+
+  /**
+   * Nombre de la empresa dueña de la sesión, según el token
+   */
+  getMyCompany(): Observable<{ tenant: { nombre: string } }> {
+    return this.http.get<{ tenant: { nombre: string } }>('/api/tenant/mi-empresa');
   }
 
   /**
@@ -46,7 +68,6 @@ export class AuthService {
   logout(): void {
     localStorage.removeItem('token');
     localStorage.removeItem('user');
-    console.log('🔒 [Auth]: Sesión destruida con éxito. Redirigiendo al Login...');
     this.router.navigate(['/login']);
   }
 }

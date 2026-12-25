@@ -37,19 +37,19 @@ export class RegisterTenantComponent {
 
     // Mapeo limpio hacia el DTO que espera tu controlador de Fastify
     const payload = {
-      nombreComercial: this.registerForm.value.nombreEmpresa, // Convierte de UI a API
+      nombreComercial: this.registerForm.value.nombreComercial,
       rfcNit: this.registerForm.value.rfcNit,
       emailPrincipal: this.registerForm.value.emailPrincipal,
       username: this.registerForm.value.username,
       nombreAdmin: this.registerForm.value.nombreAdmin,
-      passwordPlana: this.registerForm.value.password
+      password: this.registerForm.value.password
     };
 
     this.authService.registerTenant(payload).subscribe({
       next: (response) => {
       this.successMessage = '¡Empresa y cuenta administrativa configuradas con éxito! Redirigiendo al login...';
       setTimeout(() => {
-        this.router.navigate(['/auth/login']);
+        this.router.navigate(['/login']);
       }, 3000);
     },
     error: (err) => {

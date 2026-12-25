@@ -9,8 +9,9 @@ export interface ActivityRepository {
   /**
    * Registra una nueva interacción (Llamada, Correo, etc.) en el sistema.
    * @param activity Entidad con los datos de la interacción.
+   * @param tenantId Empresa que hace la petición; el negocio debe pertenecerle.
    */
-  create(activity: Activity): Promise<Activity>;
+  create(activity: Activity, tenantId: string): Promise<Activity>;
 
   /**
    * Recupera el historial completo de interacciones de un negocio específico,
