@@ -2,6 +2,8 @@
 
 Un CRM que varias empresas usan al mismo tiempo, donde cada una ve solo sus propios datos. Lo desarrollé completo, desde la base de datos hasta la interfaz, durante mis prácticas empresariales en Active Process (abril a julio de 2026).
 
+[![CI](https://github.com/AlvaroAlfonso/tenant_practicas/actions/workflows/ci.yml/badge.svg)](https://github.com/AlvaroAlfonso/tenant_practicas/actions/workflows/ci.yml)
+
 **[Ver la demo](https://tenantpracticas.netlify.app/login)** | [Portafolio](https://alvaroalfonso.github.io/)
 
 ![Panel del CRM en dos empresas ficticias, cada una con sus propios clientes](https://alvaroalfonso.github.io/images/proyectos/crm-multi-tenant.webp)
@@ -64,6 +66,15 @@ Los casos de uso reciben sus repositorios por constructor (la excepción es el r
 - El registro de una empresa y su administrador es una transacción: se guardan los dos o ninguno.
 - Cabeceras HTTP con Helmet y, en la demo, límite de 60 peticiones por minuto.
 
+## Pruebas
+
+Siete pruebas de la API se ejecutan contra un PostgreSQL real e intentan cruzar datos entre dos empresas: leer, editar y borrar clientes ajenos, o crear negocios, actividades y tareas sobre registros de otra. GitHub Actions las repite en cada cambio.
+
+```bash
+cd backend
+npm test
+```
+
 ## Ejecutar en local
 
 Necesitas Node.js 22 y PostgreSQL con una base de datos vacía.
@@ -101,7 +112,6 @@ La interfaz cubre el acceso, el registro de empresas y la gestión de clientes. 
 Próximos pasos:
 
 - Pantallas para negocios, tareas y métricas.
-- Pruebas automáticas, empezando por la separación de datos entre empresas.
 - Relacionar cada actividad con la persona que la registró, para que la métrica por asesor sea exacta.
 
 ## Autor
